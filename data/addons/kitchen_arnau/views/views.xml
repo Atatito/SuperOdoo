@@ -1,0 +1,56 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="kitchen_arnau.list">
+      <field name="name">kitchen_arnau list</field>
+      <field name="model">kitchen_arnau.dish</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="description"/>
+        </list>
+      </field>
+    </record>
+
+
+    <!-- actions opening views on models -->
+
+    <record model="ir.actions.act_window" id="kitchen_arnau.action_window">
+      <field name="name">Cocina Arnau</field>
+      <field name="res_model">kitchen_arnau.dish</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="kitchen_arnau.action_server">
+      <field name="name">kitchen_arnau server</field>
+      <field name="model_id" ref="model_kitchen_arnau_kitchen_arnau"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+
+    <menuitem name="Cocina" id="kitchen_arnau.cocina"/>
+
+    <!-- menu categories -->
+
+    <menuitem name="Carta" id="kitchen_arnau.carta" parent="kitchen_arnau.cocina"/>
+
+    <!-- actions -->
+
+    <menuitem name="Plats" id="kitchen_arnau.platos" parent="kitchen_arnau.carta"
+              action="kitchen_arnau.action_window"/>
+
+  </data>
+</odoo>

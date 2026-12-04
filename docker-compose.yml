@@ -1,12 +1,12 @@
 services:
 #Definimos el servicio Web, en este caso Odoo
-  odoo_dev_dam:
+  odoo_arnau:
     #Indicamos que imagen de Docker Hub utilizaremos
     image: odoo:20
     container_name: odoo_arnau
     # Esperamos a que PostgreSQL acepte conexiones (no solo a que arranque el contenedor)
     depends_on:
-      postgres_dev_dam:
+      postgres_arnau:
         condition: service_healthy
 
     # Port Mapping: el puerto 8069 del contenedor se mapea con el mismo puerto en el anfitrión
@@ -24,23 +24,23 @@ services:
     user: root
     # Variables de entorno de Odoo (odoo.conf tiene prioridad sobre ellas)
     environment:
-      - HOST=postgres_dev_dam
+      - HOST=postgres_arnau
       - USER=odoo
       - PASSWORD=odoo
     # Parámetros al arrancar Odoo
     command: -c /etc/odoo/odoo.conf --dev=all
     networks:
-      - network_dev_dam
+      - network_arnau
 
 #Definimos el servicio de la base de datos
-  postgres_dev_dam:
+  postgres_arnau:
     # Odoo 20 exige PostgreSQL >= 16.
     # NO usar postgres:18 con este montaje: la 18 cambia la ruta interna de datos.
     image: postgres:17
-    container_name: postgres_dev_dam
+    container_name: postgres_arnau
     # Permitiendo acceder a la base de datos desde el host
     ports:
-      - 5432:5432
+      - 5433:5432
     environment:
       - POSTGRES_PASSWORD=odoo
       - POSTGRES_USER=odoo
@@ -54,8 +54,8 @@ services:
       timeout: 5s
       retries: 20
     networks:
-      - network_dev_dam
+      - network_arnau
 
 networks:
-  network_dev_dam:
+  network_arnau:
     driver: bridge
