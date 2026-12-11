@@ -12,6 +12,23 @@
         </list>
       </field>
     </record>
+<record model="ir.ui.view" id="kitchen_arnau.form">
+      <field name="name">kitchen_arnau form</field>
+      <field name="model">kitchen_arnau.dish</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+              <field name="price"/>
+              <field name="prepare_time"/>
+              <field name="available"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
 
 
     <!-- actions opening views on models -->
@@ -23,21 +40,7 @@
     </record>
 
 
-    <!-- server action to the one above -->
-<!--
-    <record model="ir.actions.server" id="kitchen_arnau.action_server">
-      <field name="name">kitchen_arnau server</field>
-      <field name="model_id" ref="model_kitchen_arnau_kitchen_arnau"/>
-      <field name="state">code</field>
-      <field name="code">
-        action = {
-          "type": "ir.actions.act_window",
-          "view_mode": "list,form",
-          "res_model": model._name,
-        }
-      </field>
-    </record>
--->
+
 
     <!-- Top menu item -->
 
