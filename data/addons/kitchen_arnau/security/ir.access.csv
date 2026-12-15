@@ -1,3 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
 access_dish_user,kitchen_arnau.dish user,kitchen_arnau.dish,base.group_user,crud,
 access_category_user,kitchen_arnau.category user,kitchen_arnau.category,base.group_user,crud,
+access_menu_user,kitchen_arnau.menu user,kitchen_arnau.menu,base.group_user,crud,
+access_menu_ingredient,kitchen_arnau.ingredient user,kitchen_arnau.ingredient,base.group_user,crud,

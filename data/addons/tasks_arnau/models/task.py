@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from odoo import models, fields, api
 
 
@@ -7,6 +9,11 @@ class Task(models.Model):
 
      name = fields.Char(string='Nombre')
      description = fields.Text(string='Descripción')
+
+     code = fields.Char(
+     string="Código",
+     compute="_compute_code",
+     help="Código generado automáticamente a partir del sprint")
 
      start_date = fields.Date(
      string='Fecha de inicio',
@@ -40,50 +47,14 @@ class Task(models.Model):
           string="Tecnologías",
           help="Tecnologías que se usan en esta tarea")
 
-
-
-
-class Sprint(models.Model):
-
-    
-
-
-     _name = 'tasks_arnau.sprint'
-     _description = 'Sprints de Desarrollo'
-
-     name = fields.Char(string='Nombre')
-     description = fields.Text(string='Descripción')
-     
-     
-     start_date = fields.Date(
-     string='Fecha de inicio',
-     required=True,
-     help='Introduce aqui la fecha de inicio de la tarea')
-     
-     end_date = fields.Date(
-     string='Fecha de finalización',
-     help='Introduce aqui la fecha de finalización de la tarea')
-
-     task_ids = fields.One2many(
-          'tasks_arnau.task',
-          'sprint_id',
-          string="Tareas del sprint")
-
-
-class Technology(models.Model):
-     _name = 'tasks_arnau.technology'
-     _description = 'Tecnologías de Desarrollo'
-
-     imagen= fields.Image(
-          string='Logo',
-         # max_width=256,
-         # max_height=256,
-          help='Introduce aqui el logo de la tecnología'
-          )
-
-     technology_ids = fields.Many2many(
-          'tasks_arnau.task',
-          string="Tecnologías",
-          help="Tecnologías que se usan en esta tarea")
-
+     # CAMPOS COMPUTADOS
+     @api.depends('sprint_id.name')
+     def _compute_code(self):
+      for task in self:
+          if not task._origin.id:       
+            task.code = False  
+          elif not task.sprint_id:      
+             task.code = "TSK_" + str(task._origin.id)  
+          else:          
+            task.code = task.sprint_id.name.upper() + "_" + str(task._origin.id)
 
