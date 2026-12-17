@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Vista de lista de categorías -->
+        <record model="ir.ui.view" id="category_list">
+            <field name="name">kitchen_arnau.category.list</field>
+            <field name="model">kitchen_arnau.category</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Vista formulario de categorías -->
+        <record model="ir.ui.view" id="category_form">
+            <field name="name">kitchen_arnau.category.form</field>
+            <field name="model">kitchen_arnau.category</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                        </group>
+
+                        <group string="Platos de la categoría">
+                            <field name="dish_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="price"/>
+                                    <field name="available"/>
+                                </list>
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Acción -->
+        <record model="ir.actions.act_window" id="category_action">
+            <field name="name">Categorías</field>
+            <field name="res_model">kitchen_arnau.category</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Menú -->
+        <menuitem name="Categorías"
+                  id="category_menu"
+                  parent="kitchen_arnau.carta"
+                  action="category_action"/>
+
+    </data>
+</odoo>

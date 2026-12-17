@@ -21,11 +21,15 @@ Concica muy chula y divertida.
     'depends': ['base'],
 
     # always loaded
+    
     'data': [
         'security/ir.access.csv',
         'views/views.xml',
-        # 'views/templates.xml',
+        'views/category_views.xml',
+        'views/ingredient_views.xml',
+        'views/menu_views.xml',
     ],
+
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',

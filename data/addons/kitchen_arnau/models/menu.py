@@ -12,7 +12,7 @@ class kitchen_arnau_menu(models.Model):
                ('daily', 'Diario'),
                ('weekend', 'Fin de semana'),
                ('tasting', 'Degustación')],
-          default='lunch',
+          default='daily',
           help='Selecciona el tipo de menú')
 
      start_date = fields.Date(
