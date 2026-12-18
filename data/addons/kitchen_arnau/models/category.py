@@ -8,7 +8,7 @@ class kitchen_arnau_category(models.Model):
 
      dish_ids = fields.One2many(
           'kitchen_arnau.dish',
-          'sprint_id',
+          'category_id',
           string="Platos de la categoría",
           )
 

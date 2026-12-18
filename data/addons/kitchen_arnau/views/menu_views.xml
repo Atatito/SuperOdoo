@@ -53,6 +53,9 @@
                                 </list>
                             </field>
                         </group>
+                        <group string="ResPonsable del menú">
+                            <field name="responsible_id"/>
+                        </group>
                     </sheet>
                 </form>
             </field>

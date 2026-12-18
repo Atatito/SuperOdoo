@@ -9,8 +9,6 @@ class Technology(models.Model):
 
      imagen= fields.Image(
           string='Logo',
-         # max_width=256,
-         # max_height=256,
           help='Introduce aqui el logo de la tecnología'
           )
 

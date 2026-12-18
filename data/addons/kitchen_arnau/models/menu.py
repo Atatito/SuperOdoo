@@ -1,5 +1,7 @@
+import logging
+from odoo.exceptions import ValidationError
 from odoo import models, fields, api
-
+_logger = logging.getLogger(__name__)
 class kitchen_arnau_menu(models.Model):
      _name = 'kitchen_arnau.menu'
      _description = 'Menús de platos'
@@ -18,6 +20,7 @@ class kitchen_arnau_menu(models.Model):
      start_date = fields.Date(
           string='Fecha de inicio',
           required=True,
+          default=fields.Date.context_today,
           help='Introduce aqui la fecha de inicio del menú')
      
      end_date = fields.Date(
@@ -32,9 +35,22 @@ class kitchen_arnau_menu(models.Model):
           string="Platos del menú",
           help="Platos que se incluyen en este menú")
 
+     user_id = fields.Many2one(
+     'res.users',
+     string="Responsable",
+     default=lambda self: self.env.user,
+     help="Persona responsable de la tarea")
+
 
      @api.depends('dish_ids.final_price')
      def _compute_total_price(self):
           for menu in self:
                prices = menu.dish_ids.mapped('final_price')
                menu.total_price = sum(prices)
+
+     @api.constrains('start_date', 'end_date')
+     def _check_dates(self):
+          for menu in self:
+               if menu.start_date and menu.end_date and menu.start_date > menu.end_date:
+                    raise ValidationError(
+                         "La fecha de inicio no puede ser posterior a la fecha de finalización.")
